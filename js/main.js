@@ -42,5 +42,14 @@ searchForm.addEventListener("submit", async function (event){
     // Visar receptets namn på webbsidan
     recipeElement.textContent = data.recipes[0].name;
 
+    // Skapar ett bildelement för receptets bild
+    const recipeImage = document.createElement("img");
+
+    // Hämtar receptets bild-URL från API:et 
+    recipeImage.src = data.recipes[0].image;
+
+    // Lägger till bilden i recept-elementet 
+    recipeElement.appendChild(recipeImage);
+
 });
 
