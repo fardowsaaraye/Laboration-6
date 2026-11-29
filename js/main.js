@@ -5,7 +5,7 @@
  * 
  */
 
-// Hämtar formuläret, sökfältet och elementeten som används för visa recept och meddelanden
+// Hämtar HTML-element som används vid sökning och för att visa resultat
 const searchForm = document.getElementById("searchform");
 const searchInput = document.getElementById("search");
 const errorElement = document.getElementById("error");
@@ -13,9 +13,6 @@ const recipeElement = document.getElementById("recipe");
 const messageElement = document.getElementById("message");
 
 
-console.log(searchForm);
-console.log(searchInput);
-console.log(errorElement);
 
 // Funktion som hanterar sökningen 
 function handleSearch(searchTerm) {
@@ -177,7 +174,7 @@ searchForm.addEventListener("submit", async function (event){
 
     const searchTerm = searchInput.value.trim();
   
-      console.log("Formuläret skickades in");
+
 
    // Anropar funktionen som hanterar sökningen 
    handleSearch(searchTerm);
@@ -199,14 +196,7 @@ searchForm.addEventListener("submit", async function (event){
         return;
 
 }
-    console.log(data);
-    console.log(data.recipes[0].name);
-    console.log(data.recipes[0].servings);
-    console.log(data.recipes[0].prepTimeMinutes);
-    console.log(data.recipes[0].cookTimeMinutes);
-    console.log(data.recipes[0].difficulty);
-    console.log(data.recipes[0].ingredients);
-    console.log(data.recipes[0].instructions);
+   
 
     // Anropar funktionen som visar receptet 
     displayRecipe(data.recipes[0]);
