@@ -41,6 +41,7 @@ searchForm.addEventListener("submit", async function (event){
     console.log(data.recipes[0].servings);
     console.log(data.recipes[0].prepTimeMinutes);
     console.log(data.recipes[0].cookTimeMinutes);
+    console.log(data.recipes[0].difficulty);
 
     // Visar receptets namn på webbsidan
     recipeElement.textContent = data.recipes[0].name;
@@ -80,5 +81,14 @@ searchForm.addEventListener("submit", async function (event){
 
     // Lägger till tillagningstiden på webbsidan 
     recipeElement.appendChild(cookTimeElement);
+
+    // Skapar ett element för svårighetsgraden
+    const difficultyElement = document.createElement("p");
+
+    // Visar receptets svårighetsgrad
+    difficultyElement.textContent = "Difficulty: " + data.recipes[0].difficulty;
+
+    // Lägger till svårighetsgraden på webbsidan 
+    recipeElement.appendChild(difficultyElement);
 });
 
