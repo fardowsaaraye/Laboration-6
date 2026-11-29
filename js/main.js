@@ -43,6 +43,7 @@ searchForm.addEventListener("submit", async function (event){
     console.log(data.recipes[0].cookTimeMinutes);
     console.log(data.recipes[0].difficulty);
     console.log(data.recipes[0].ingredients);
+    console.log(data.recipes[0].instructions);
 
     // Visar receptets namn på webbsidan
     recipeElement.textContent = data.recipes[0].name;
@@ -122,6 +123,13 @@ searchForm.addEventListener("submit", async function (event){
     // Lägger till ingredienslistan på webbsidan
     recipeElement.appendChild(ingredientsList);
 
-    //
+    // Skapar en rubrik för instruktionerna 
+    const instructionsHeading = document.createElement("h3");
+
+    // Anger rubrikens text
+    instructionsHeading.textContent = "Instructions";
+
+    // Lägger till rubriken på webbsidan
+    recipeElement.appendChild(instructionsHeading);
 });
 
