@@ -42,6 +42,12 @@ searchForm.addEventListener("submit", async function (event){
     const response = await fetch(`https://dummyjson.com/recipes/search?q=${searchTerm}`);
     const data = await response.json();
 
+    // Kontrollerar om sökningen inte gav några träffar
+    if (data.recipes.length === 0) {
+        messageElement.textContent = "Inget recept hittades, prova ett annat sökfras..";
+        return;
+
+}
     console.log(data);
     console.log(data.recipes[0].name);
     console.log(data.recipes[0].servings);
