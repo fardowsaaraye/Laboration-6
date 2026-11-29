@@ -16,7 +16,7 @@ console.log(searchInput);
 console.log(errorElement);
 
 // Lyssnar efter när formuläret skickas in 
-searchForm.addEventListener("submit", function (event){
+searchForm.addEventListener("submit", async function (event){
     event.preventDefault();
 
     const searchTerm = searchInput.value.trim();
@@ -30,6 +30,12 @@ searchForm.addEventListener("submit", function (event){
     }
     // rensar tidigare felmeddelanden 
     errorElement.textContent = "";
-    
+
+    // Hämtar recept från API
+    const response = await fetch(`https://dummyjson.com/recipes/search?q=${searchTerm}`);
+    const data = await response.json();
+
+    console.log(data);
+
 });
 
