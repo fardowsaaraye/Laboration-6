@@ -17,26 +17,32 @@ console.log(searchForm);
 console.log(searchInput);
 console.log(errorElement);
 
+// Funktion som hanterar sökningen 
+function handleSearch(searchTerm) {
+
+     // rensar tidigare sökresultat och gamla meddelanden 
+    recipeElement.innerHTML = "";
+    messageElement.textContent = "";
+
+      // Kontrollerar om sökfältet är tomt 
+    if (searchTerm === "") {
+        errorElement.textContent = "Du måste fylla i en sökfras!";
+        return;
+  }
+
+  // rensar tidigare felmeddelanden 
+    errorElement.textContent = "";
+ }
 // Lyssnar efter när formuläret skickas in 
 searchForm.addEventListener("submit", async function (event){
     event.preventDefault();
 
     const searchTerm = searchInput.value.trim();
   
-    // rensar tidigare recept och meddelanden 
-    recipeElement.innerHTML = "";
-    messageElement.textContent = "";
+      console.log("Formuläret skickades in");
 
-
-    console.log("Formuläret skickades in");
-
-    // Kontrollerar om sökfältet är tomt 
-    if (searchTerm === "") {
-        errorElement.textContent = "Du måste fylla i en sökfras!";
-        return;
-    }
-    // rensar tidigare felmeddelanden 
-    errorElement.textContent = "";
+   // Anropar funktionen som hanterar sökningen 
+   handleSearch(searchTerm);
 
     // Hämtar recept från API
     try {
