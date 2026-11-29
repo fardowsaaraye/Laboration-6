@@ -28,5 +28,8 @@ searchForm.addEventListener("submit", function (event){
         errorElement.textContent = "Du måste fylla i en sökfras!";
         return;
     }
+    // rensar tidigare felmeddelanden 
+    errorElement.textContent = "";
+    
 });
 
