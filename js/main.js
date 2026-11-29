@@ -33,6 +33,27 @@ function handleSearch(searchTerm) {
   // rensar tidigare felmeddelanden 
     errorElement.textContent = "";
  }
+
+ // funktion som hämtar recept från API
+ async function fetchRecipes(searchTerm) {
+
+ try {
+    const response = await fetch(`https://dummyjson.com/recipes/search?q=${searchTerm}`);
+
+    // Kontrollera om serverns svar är godkänt 
+    if (!response.ok) { 
+        throw new error ("Något gick fel vid hämtningen av recept."); 
+         }
+    const data = await response.json();
+
+     return data;
+
+} catch (error) {
+        console.log(error);
+        // visar ett felmeddelande på webbsidan om något går fel
+        messageElement.textContent = "Det gick inte att hämta recepten. Försök igen."
+    }
+}
 // Lyssnar efter när formuläret skickas in 
 searchForm.addEventListener("submit", async function (event){
     event.preventDefault();
@@ -44,15 +65,6 @@ searchForm.addEventListener("submit", async function (event){
    // Anropar funktionen som hanterar sökningen 
    handleSearch(searchTerm);
 
-    // Hämtar recept från API
-    try {
-    const response = await fetch(`https://dummyjson.com/recipes/search?q=${searchTerm}`);
-
-    // Kontrollera om serverns svar är godkänt 
-    if (!response.ok) { 
-        throw new error ("Något gick fel vid hämtningen av recept."); 
-         }
-    const data = await response.json();
 
     // Kontrollerar om sökningen inte gav några träffar
     if (data.recipes.length === 0) {
@@ -175,9 +187,6 @@ searchForm.addEventListener("submit", async function (event){
     // Lägger till instruktionerna på webbsidan
     recipeElement.appendChild(instructionsList);
 
-    } catch (error) {
-        console.log(error);
-        messageElement.textContent = "Det gick inte att hämta recepten. Försök igen."
-    }
+   
 });
 
