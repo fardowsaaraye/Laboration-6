@@ -34,7 +34,7 @@ function handleSearch(searchTerm) {
     errorElement.textContent = "";
  }
 
- // funktion som hämtar recept från API
+ // Funktion som hämtar recept från API
  async function fetchRecipes(searchTerm) {
 
  try {
@@ -54,33 +54,9 @@ function handleSearch(searchTerm) {
         messageElement.textContent = "Det gick inte att hämta recepten. Försök igen."
     }
 }
-// Lyssnar efter när formuläret skickas in 
-searchForm.addEventListener("submit", async function (event){
-    event.preventDefault();
 
-    const searchTerm = searchInput.value.trim();
-  
-      console.log("Formuläret skickades in");
-
-   // Anropar funktionen som hanterar sökningen 
-   handleSearch(searchTerm);
-
-
-    // Kontrollerar om sökningen inte gav några träffar
-    if (data.recipes.length === 0) {
-        messageElement.textContent = "Inget recept hittades, prova ett annat sökfras..";
-        return;
-
-}
-    console.log(data);
-    console.log(data.recipes[0].name);
-    console.log(data.recipes[0].servings);
-    console.log(data.recipes[0].prepTimeMinutes);
-    console.log(data.recipes[0].cookTimeMinutes);
-    console.log(data.recipes[0].difficulty);
-    console.log(data.recipes[0].ingredients);
-    console.log(data.recipes[0].instructions);
-
+// Funktion som visar receptet på webbsidan 
+function displayRecipe(recipe) {
     // Visar receptets namn på webbsidan
     recipeElement.textContent = data.recipes[0].name;
 
@@ -187,6 +163,38 @@ searchForm.addEventListener("submit", async function (event){
     // Lägger till instruktionerna på webbsidan
     recipeElement.appendChild(instructionsList);
 
+}
+
+
+
+// Lyssnar efter när formuläret skickas in 
+searchForm.addEventListener("submit", async function (event){
+    event.preventDefault();
+
+    const searchTerm = searchInput.value.trim();
+  
+      console.log("Formuläret skickades in");
+
+   // Anropar funktionen som hanterar sökningen 
+   handleSearch(searchTerm);
+
+
+    // Kontrollerar om sökningen inte gav några träffar
+    if (data.recipes.length === 0) {
+        messageElement.textContent = "Inget recept hittades, prova ett annat sökfras..";
+        return;
+
+}
+    console.log(data);
+    console.log(data.recipes[0].name);
+    console.log(data.recipes[0].servings);
+    console.log(data.recipes[0].prepTimeMinutes);
+    console.log(data.recipes[0].cookTimeMinutes);
+    console.log(data.recipes[0].difficulty);
+    console.log(data.recipes[0].ingredients);
+    console.log(data.recipes[0].instructions);
+
+    
    
 });
 
