@@ -58,13 +58,13 @@ function handleSearch(searchTerm) {
 // Funktion som visar receptet på webbsidan 
 function displayRecipe(recipe) {
     // Visar receptets namn på webbsidan
-    recipeElement.textContent = data.recipes[0].name;
+    recipeElement.textContent = recipe.name;
 
     // Skapar ett bildelement för receptets bild
     const recipeImage = document.createElement("img");
 
     // Hämtar receptets bild-URL från API:et 
-    recipeImage.src = data.recipes[0].image;
+    recipeImage.src = recipe.image;
 
     // Lägger till bilden i recept-elementet 
     recipeElement.appendChild(recipeImage);
@@ -73,7 +73,7 @@ function displayRecipe(recipe) {
     const servingsElement = document.createElement("p");
 
     // Visar antalet portioner i elementet 
-    servingsElement.textContent = "Servings: " + data.recipes[0].servings;
+    servingsElement.textContent = "Servings: " + recipe.servings;
 
     // Lägger till antal portioner på webbsidan 
     recipeElement.appendChild(servingsElement);
@@ -82,7 +82,7 @@ function displayRecipe(recipe) {
     const prepTimeElement = document.createElement("p");
 
     // Visar förberedelsetiden 
-    prepTimeElement.textContent = "Prep Time: " + data.recipes[0].prepTimeMinutes + "minutes";
+    prepTimeElement.textContent = "Prep Time: " + recipe.prepTimeMinutes + "minutes";
 
     // Lägger till förberedelsetiden på webbisdan 
     recipeElement.appendChild(prepTimeElement);
@@ -91,7 +91,7 @@ function displayRecipe(recipe) {
     const cookTimeElement = document.createElement("p");
 
     // Visar tillagningstiden 
-    cookTimeElement.textContent = "Cook time: " + data.recipes[0].cookTimeMinutes + "minutes";
+    cookTimeElement.textContent = "Cook time: " + recipe.cookTimeMinutes + "minutes";
 
     // Lägger till tillagningstiden på webbsidan 
     recipeElement.appendChild(cookTimeElement);
@@ -100,7 +100,7 @@ function displayRecipe(recipe) {
     const difficultyElement = document.createElement("p");
 
     // Visar receptets svårighetsgrad
-    difficultyElement.textContent = "Difficulty: " + data.recipes[0].difficulty;
+    difficultyElement.textContent = "Difficulty: " + recipe.difficulty;
 
     // Lägger till svårighetsgraden på webbsidan 
     recipeElement.appendChild(difficultyElement);
@@ -118,7 +118,7 @@ function displayRecipe(recipe) {
     const ingredientsList = document.createElement("ul");
 
     // Går igenom receptets ingredienser
-    for (const ingredient of data.recipes[0].ingredients) {
+    for (const ingredient of recipe.ingredients) {
 
     // Skapar ett list-element för varje ingrediens
     const ingredientItem = document.createElement("li");
@@ -126,11 +126,9 @@ function displayRecipe(recipe) {
     // Lägger ingrediensen i list-elementet 
       ingredientItem.textContent = ingredient;
     
-    // Lägger list-elementet i ingredienslistan 
+    // Lägger till ingrediensen i listan  
     ingredientsList.appendChild(ingredientItem);
-
-        console.log(ingredient);
-        }
+}
 
     // Lägger till ingredienslistan på webbsidan
     recipeElement.appendChild(ingredientsList);
@@ -148,7 +146,7 @@ function displayRecipe(recipe) {
     const instructionsList = document.createElement("ol");
 
     // Går igenom receptets instruktioner
-    for (const instruction of data.recipes[0].instructions) {
+    for (const instruction of recipe.instructions) {
         
         // Skapar ett list-element för varje instruktion
         const instructionItem = document.createElement("li");
@@ -166,7 +164,6 @@ function displayRecipe(recipe) {
 }
 
 
-
 // Lyssnar efter när formuläret skickas in 
 searchForm.addEventListener("submit", async function (event){
     event.preventDefault();
@@ -178,6 +175,12 @@ searchForm.addEventListener("submit", async function (event){
    // Anropar funktionen som hanterar sökningen 
    handleSearch(searchTerm);
 
+   // Hämtar recept från API
+   const data = await fetchRecipes(searchTerm);
+
+   if (!data) {
+    return 
+    }
 
     // Kontrollerar om sökningen inte gav några träffar
     if (data.recipes.length === 0) {
@@ -194,7 +197,8 @@ searchForm.addEventListener("submit", async function (event){
     console.log(data.recipes[0].ingredients);
     console.log(data.recipes[0].instructions);
 
-    
+    // Anropar funktionen som visar receptet 
+    displayRecipe(data.recipes[0]);
    
 });
 
