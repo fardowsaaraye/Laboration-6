@@ -175,6 +175,10 @@ searchForm.addEventListener("submit", async function (event){
    // Anropar funktionen som hanterar sökningen 
    handleSearch(searchTerm);
 
+   // Kontrollerar om sökfältet är tomt 
+   if (searchTerm === "") { 
+    return 
+}
    // Hämtar recept från API
    const data = await fetchRecipes(searchTerm);
 
