@@ -5,11 +5,12 @@
  * 
  */
 
-// Hämtar formuläret, sökfältet och elementet för felmeddelanden och recept
+// Hämtar formuläret, sökfältet och elementeten som används för visa recept och meddelanden
 const searchForm = document.getElementById("searchform");
 const searchInput = document.getElementById("search");
 const errorElement = document.getElementById("error");
 const recipeElement = document.getElementById("recipe");
+const messageElement = document.getElementById("message");
 
 
 console.log(searchForm);
@@ -21,6 +22,11 @@ searchForm.addEventListener("submit", async function (event){
     event.preventDefault();
 
     const searchTerm = searchInput.value.trim();
+  
+    // rensar tidigare recept och meddelanden 
+    recipeElement.innerHTML = "";
+    messageElement.textContent = "";
+
 
     console.log("Formuläret skickades in");
 
