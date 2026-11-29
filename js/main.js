@@ -38,6 +38,7 @@ searchForm.addEventListener("submit", async function (event){
 
     console.log(data);
     console.log(data.recipes[0].name);
+    console.log(data.recipes[0].servings);
 
     // Visar receptets namn på webbsidan
     recipeElement.textContent = data.recipes[0].name;
@@ -50,6 +51,15 @@ searchForm.addEventListener("submit", async function (event){
 
     // Lägger till bilden i recept-elementet 
     recipeElement.appendChild(recipeImage);
+
+    // Skapar ett element för att visa antalet portioner 
+    const servingsElement = document.createElement("p");
+
+    // Visar antalet portioner i elementet 
+    servingsElement.textContent = "Servings: " + data.recipes[0].servings;
+
+    // Lägger till antal portioner på webbsidan 
+    recipeElement.appendChild(servingsElement);
 
 });
 
