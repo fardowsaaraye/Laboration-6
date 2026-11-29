@@ -42,6 +42,7 @@ searchForm.addEventListener("submit", async function (event){
     console.log(data.recipes[0].prepTimeMinutes);
     console.log(data.recipes[0].cookTimeMinutes);
     console.log(data.recipes[0].difficulty);
+    console.log(data.recipes[0].ingredients);
 
     // Visar receptets namn på webbsidan
     recipeElement.textContent = data.recipes[0].name;
@@ -90,5 +91,37 @@ searchForm.addEventListener("submit", async function (event){
 
     // Lägger till svårighetsgraden på webbsidan 
     recipeElement.appendChild(difficultyElement);
+
+    // Skapar en rubik för ingredienserna 
+    const ingredientsHeading = document.createElement("h3");
+
+    // Anger rubrikens text
+    ingredientsHeading.textContent = "Ingredients";
+
+    // Lägger till rubriken på webbsidan
+    recipeElement.appendChild(ingredientsHeading);
+
+    // Skapar en lista för ingredienserna
+    const ingredientsList = document.createElement("ul");
+
+    // Går igenom receptets ingredienser
+    for (const ingredient of data.recipes[0].ingredients) {
+
+    // Skapar ett list-element för varje ingrediens
+    const ingredientItem = document.createElement("li");
+
+    // Lägger ingrediensen i list-elementet 
+      ingredientItem.textContent = ingredient;
+    
+    // Lägger list-elementet i ingredienslistan 
+    ingredientsList.appendChild(ingredientItem);
+
+        console.log(ingredient);
+        }
+
+    // Lägger till ingredienslistan på webbsidan
+    recipeElement.appendChild(ingredientsList);
+
+    //
 });
 
