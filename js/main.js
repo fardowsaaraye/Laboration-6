@@ -5,5 +5,12 @@
  * 
  */
 
+// Hämtar formuläret, sökfältet och elementet för felmeddelanden 
+const searchForm = document.getElementById("searchform");
+const searchInput = document.getElementById("search");
+const errorElement = document.getElementById("error");
 
-
+// 
+console.log(searchForm);
+console.log(searchInput);
+console.log(errorElement);
