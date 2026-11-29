@@ -22,5 +22,11 @@ searchForm.addEventListener("submit", function (event){
     const searchTerm = searchInput.value.trim();
 
     console.log("Formuläret skickades in");
+
+    // Kontrollerar om sökfältet är tomt 
+    if (searchTerm === "") {
+        errorElement.textContent = "Du måste fylla i en sökfras!";
+        return;
+    }
 });
 
