@@ -57,8 +57,15 @@ function handleSearch(searchTerm) {
 
 // Funktion som visar receptet på webbsidan 
 function displayRecipe(recipe) {
-    // Visar receptets namn på webbsidan
-    recipeElement.textContent = recipe.name;
+
+    // Skapar en rubrik för receptets namn 
+    const recipeHeading = document.createElement("h2");
+
+    // Visar receptets namn i rubriken
+    recipeHeading.textContent = recipe.name;
+
+    // Lägger till rubriken på webbsidan
+    recipeElement.appendChild(recipeHeading);
 
     // Skapar ett bildelement för receptets bild
     const recipeImage = document.createElement("img");
