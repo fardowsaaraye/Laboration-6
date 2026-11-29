@@ -39,6 +39,7 @@ searchForm.addEventListener("submit", async function (event){
     console.log(data);
     console.log(data.recipes[0].name);
     console.log(data.recipes[0].servings);
+    console.log(data.recipes[0].prepTimeMinutes);
 
     // Visar receptets namn på webbsidan
     recipeElement.textContent = data.recipes[0].name;
@@ -60,6 +61,15 @@ searchForm.addEventListener("submit", async function (event){
 
     // Lägger till antal portioner på webbsidan 
     recipeElement.appendChild(servingsElement);
+
+    // Skapar ett element för visa förberedelsetiden
+    const prepTimeElement = document.createElement("p");
+
+    // Visar förberedelsetiden 
+    prepTimeElement.textContent = "Prep Time: " + data.recipes[0].prepTimeMinutes + "minutes";
+
+    // Lägger till förberedelsetiden på webbisdan 
+    recipeElement.appendChild(prepTimeElement);
 
 });
 
