@@ -39,7 +39,13 @@ searchForm.addEventListener("submit", async function (event){
     errorElement.textContent = "";
 
     // Hämtar recept från API
+    try {
     const response = await fetch(`https://dummyjson.com/recipes/search?q=${searchTerm}`);
+
+    // Kontrollera om serverns svar är godkänt 
+    if (!response.ok) { 
+        throw new error ("Något gick fel vid hämtningen av recept."); 
+         }
     const data = await response.json();
 
     // Kontrollerar om sökningen inte gav några träffar
@@ -163,5 +169,9 @@ searchForm.addEventListener("submit", async function (event){
     // Lägger till instruktionerna på webbsidan
     recipeElement.appendChild(instructionsList);
 
+    } catch (error) {
+        console.log(error);
+        messageElement.textContent = "Det gick inte att hämta recepten. Försök igen."
+    }
 });
 
