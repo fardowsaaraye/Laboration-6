@@ -5,10 +5,11 @@
  * 
  */
 
-// Hämtar formuläret, sökfältet och elementet för felmeddelanden 
+// Hämtar formuläret, sökfältet och elementet för felmeddelanden och recept
 const searchForm = document.getElementById("searchform");
 const searchInput = document.getElementById("search");
 const errorElement = document.getElementById("error");
+const recipeElement = document.getElementById("recipe");
 
 
 console.log(searchForm);
@@ -36,6 +37,10 @@ searchForm.addEventListener("submit", async function (event){
     const data = await response.json();
 
     console.log(data);
+    console.log(data.recipes[0].name);
+
+    // Visar receptets namn på webbsidan
+    recipeElement.textContent = data.recipes[0].name;
 
 });
 
