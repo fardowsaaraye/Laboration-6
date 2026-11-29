@@ -131,5 +131,25 @@ searchForm.addEventListener("submit", async function (event){
 
     // Lägger till rubriken på webbsidan
     recipeElement.appendChild(instructionsHeading);
+
+    // Skapar en lista för instruktionerna 
+    const instructionsList = document.createElement("ol");
+
+    // Går igenom receptets instruktioner
+    for (const instruction of data.recipes[0].instructions) {
+        
+        // Skapar ett list-element för varje instruktion
+        const instructionItem = document.createElement("li");
+
+        // Lägger in instruktionen i list-elementet 
+        instructionItem.textContent = instruction;
+
+        // Lägger till instruktionen i listan
+        instructionsList.appendChild(instructionItem);
+        }
+
+    // Lägger till instruktionerna på webbsidan
+    recipeElement.appendChild(instructionsList);
+
 });
 
